@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мир Динозавров 🦕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #1a2a1f;
+            background-image: radial-gradient(circle at 20% 30%, #2d4a2a, #0f1a0d);
+            color: #f0f0e6;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(30, 45, 30, 0.85);
+            backdrop-filter: blur(6px);
+            padding: 40px 35px;
+            border-radius: 48px 48px 28px 28px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            border-left: 2px solid #b89b5b;
+            border-right: 2px solid #b89b5b;
+        }
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-align: center;
+            color: #f7e05e;
+            text-shadow: 0 0 12px #b87c2e, 0 4px 0 #4a3a1a;
+            margin-bottom: 6px;
+        }
+        .subhead {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #b8b08a;
+            border-top: 1px solid #5a6b4a;
+            border-bottom: 1px solid #5a6b4a;
+            padding: 12px 0;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+        h2 {
+            font-size: 2.2rem;
+            margin: 40px 0 16px 0;
+            color: #e6d49a;
+            border-left: 8px solid #b89b5b;
+            padding-left: 18px;
+        }
+        .dino-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0 30px;
+        }
+        .dino-card {
+            background: #233320;
+            border-radius: 28px;
+            padding: 22px 22px 28px;
+            box-shadow: inset 0 0 0 1px #5a6f4a, 0 12px 24px rgba(0,0,0,0.5);
+            transition: 0.2s;
+        }
+        .dino-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 32px rgba(0,0,0,0.7);
+        }
+        .dino-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 2px solid #887a4a;
+            background: #2f402a;
+        }
+        .dino-card h3 {
+            font-size: 2rem;
+            color: #f5d742;
+            margin: 16px 0 8px;
+        }
+        .dino-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #d4d8c0;
+            margin-bottom: 12px;
+        }
+        .sound-btn {
+            background: #4d3e1f;
+            border: 2px solid #b89b5b;
+            color: #f5eac0;
+            padding: 12px 22px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 4px 0 #2f2612;
+            margin-right: 10px;
+            margin-bottom: 8px;
+        }
+        .sound-btn:hover {
+            background: #6b552a;
+            transform: scale(1.02);
+        }
+        .sound-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+        .anatomy-block {
+            background: #1f2d1a;
+            border-radius: 28px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid #7a8f62;
+        }
+        .anatomy-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        .anatomy-flex img {
+            flex: 1 1 280px;
+            max-width: 100%;
+            border-radius: 24px;
+            border: 3px solid #b89b5b;
+            background: #172012;
+        }
+        .anatomy-text {flex: 2 1 320px;
+        }
+        .anatomy-text ul {
+            list-style: none;
+            padding: 0;
+        }
+        .anatomy-text li {
+            padding: 10px 0 10px 34px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="%23e6d49a" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>') left center no-repeat;
+            background-size: 24px;
+            border-bottom: 1px dashed #4a5f3a;
+            color: #dde4c4;
+        }
+        .extinct-badge {
+            display: inline-block;
+            background: #8b2a1f;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #ffd9b0;
+        }
+        footer {
+            text-align: center;
+            margin-top: 48px;
+            color: #8f9f7a;
+            border-top: 1px solid #435034;
+            padding-top: 28px;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 700px) {
+            .dino-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>🦕 МИР ДИНОЗАВРОВ</h1>
+    <div class="subhead">🌿 Мезозойская эра · 252–66 млн лет назад</div>
+
+    <h2>🏛️ ТОП-3 ГИГАНТА</h2>
+    <div class="dino-grid">
+
+        <div class="dino-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Tyrannosaurus_rex_%28NHMW%29_1.jpg/1280px-Tyrannosaurus_rex_%28NHMW%29_1.jpg" alt="Тираннозавр Рекс" />
+            <h3>🦖 Тираннозавр Рекс</h3>
+            <p><strong>Длина:</strong> 12,3 м · <strong>Вес:</strong> 7 т · <strong>Период:</strong> Мел (68–66 млн лет)</p>
+            <p>Самый узнаваемый хищник. Мощные челюсти с 60 зубами (до 30 см каждый). Обладал острым зрением и обонянием.</p>
+            <div>
+                <button class="sound-btn" onclick="playSound('trex')">🔊 Рёв</button>
+                <button class="sound-btn" onclick="playSound('trex2')">🔊 Шаги</button>
+            </div>
+            <span class="extinct-badge">Вымер 66 млн лет назад</span>
+        </div>
+
+        <div class="dino-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Triceratops_UMNH_1.jpg/1280px-Triceratops_UMNH_1.jpg" alt="Трицератопс" />
+            <h3>🦕 Трицератопс</h3>
+            <p><strong>Длина:</strong> 9 м · <strong>Вес:</strong> 6–12 т · <strong>Период:</strong> Мел (68–66 млн лет)</p>
+            <p>Травоядный гигант с тремя рогами и костяным воротником. Рога использовались для защиты от хищников.</p>
+            <div>
+                <button class="sound-btn" onclick="playSound('triceratops')">🔊 Мычание</button>
+                <button class="sound-btn" onclick="playSound('herd')">🔊 Стадо</button>
+            </div>
+            <span class="extinct-badge">Вымер 66 млн лет назад</span>
+        </div>
+    </div>
+
+    <h2>🦴 ВНУТРЕННЕЕ СТРОЕНИЕ</h2>
+    <div class="anatomy-block">
+        <div class="anatomy-flex">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Tyrannosaurus_skeleton_%28NHMW%29_2.jpg/1280px-Tyrannosaurus_skeleton_%28NHMW%29_2.jpg" alt="Скелет Тираннозавра" />
+            <div class="anatomy-text">
+                <h3 style="color:#f5d742; margin-top:0;">🧬 Анатомия хищника</h3>
+                <ul>
+                    <li><strong>Череп:</strong> до 1,5 м, с воздушными пазухами.</li>
+                    <li><strong>Позвоночник:</strong> 40 позвонков, хвост-балансир.</li>
+                    <li><strong>Сердце:</strong> четырёхкамерное (как у птиц).</li>
+                    <li><strong>Лёгкие:</strong> воздушные мешки — как у птиц.</li>
+                    <li><strong>Ноги:</strong> мощные мышцы, скорость до 30 км/ч.</li>
+                    <li><strong>Мозг:</strong> увеличенные зоны обоняния и зрения.</li>
+                </ul><p style="margin-top:18px; background:#2f402a; padding:14px; border-radius:16px;">
+                    ⚡ У динозавров была <strong>двухкамерная вентиляция лёгких</strong> — воздух проходил через лёгкие и при вдохе, и при выдохе.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <h2>🌋 ИНТЕРЕСНЫЕ ФАКТЫ</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:20px; background:#1a2817; border-radius:28px; padding:24px; margin-top:8px;">
+        <div style="flex:1; min-width:180px;">
+            <p style="font-size:2.6rem; margin:0;">🧪</p>
+            <p style="font-weight:600; color:#e6d49a;">ДНК?</p>
+            <p style="color:#bcc9aa;">В 2025 году учёные выделили коллаген из костей, но ДНК не сохранилась.</p>
+        </div>
+        <div style="flex:1; min-width:180px;">
+            <p style="font-size:2.6rem; margin:0;">☄️</p>
+            <p style="font-weight:600; color:#e6d49a;">Вымирание</p>
+            <p style="color:#bcc9aa;">Астероид 10–15 км упал в Мексику — 75% видов исчезли.</p>
+        </div>
+        <div style="flex:1; min-width:180px;">
+            <p style="font-size:2.6rem; margin:0;">🪶</p>
+            <p style="font-weight:600; color:#e6d49a;">Перья</p>
+            <p style="color:#bcc9aa;">Многие динозавры имели примитивные перья — предки птиц.</p>
+        </div>
+    </div>
+
+    <footer>
+        🦕 Сайт создан с любовью к палеонтологии · Все изображения из открытых источников (Wikimedia Commons)
+    </footer>
+</div>
+
+<script>
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let ctx = null;
+
+    function getAudioCtx() {
+        if (!ctx) {
+            ctx = new AudioContext();
+        }
+        return ctx;
+    }
+
+    function playSound(type) {
+        try {
+            const context = getAudioCtx();
+            const now = context.currentTime;
+
+            if (type === 'trex') {
+                const osc = context.createOscillator();
+                const gain = context.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(110, now);
+                osc.frequency.exponentialRampToValueAtTime(80, now + 0.3);
+                osc.frequency.exponentialRampToValueAtTime(140, now + 0.6);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.9);
+                osc.connect(gain);
+                gain.connect(context.destination);
+                osc.start(now);
+                osc.stop(now + 0.9);
+
+                const bufferSize = context.sampleRate * 0.7;
+                const buffer = context.createBuffer(1, bufferSize, context.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.5));
+                }
+                const noise = context.createBufferSource();
+                noise.buffer = buffer;
+                const ng = context.createGain();
+                ng.gain.setValueAtTime(0.25, now);
+                ng.gain.exponentialRampToValueAtTime(0.01, now + 0.7);
+                noise.connect(ng);
+                ng.connect(context.destination);
+                noise.start(now);
+                noise.stop(now + 0.7);
+            }
+
+            if (type === 'trex2') {
+                const osc = context.createOscillator();
+                const gain = context.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(55, now);
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                osc.connect(gain);
+                gain.connect(context.destination);
+                osc.start(now);
+                osc.stop(now + 0.15);
+
+                setTimeout(() => {
+                    const osc2 = context.createOscillator();
+                    const gain2 = context.createGain();osc2.type = 'square';
+                    osc2.frequency.setValueAtTime(50, context.currentTime);
+                    gain2.gain.setValueAtTime(0.2, context.currentTime);
+                    gain2.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.15);
+                    osc2.connect(gain2);
+                    gain2.connect(context.destination);
+                    osc2.start();
+                    osc2.stop(context.currentTime + 0.15);
+                }, 300);
+            }
+
+            if (type === 'triceratops') {
+                const osc = context.createOscillator();
+                const gain = context.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.exponentialRampToValueAtTime(120, now + 0.5);
+                osc.frequency.exponentialRampToValueAtTime(160, now + 0.9);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 1.2);
+                osc.connect(gain);
+                gain.connect(context.destination);
+                osc.start(now);
+                osc.stop(now + 1.2);
+            }
+
+            if (type === 'herd') {
+                const notes = [130, 145, 165, 130];
+                notes.forEach((freq, idx) => {
+                    const t = now + idx * 0.15;
+                    const osc = context.createOscillator();
+                    const gain = context.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(0.12, t);
+                    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.4);
+                    osc.connect(gain);
+                    gain.connect(context.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.4);
+                });
+            }
+        } catch (e) {
+            console.log('Звук не воспроизведён');
+        }
+    }
+
+    document.addEventListener('click', () => {
+        if (ctx && ctx.state === 'suspended') {
+            ctx.resume();
+        }
+    }, { once: false });
+    console.log('🦕 Сайт динозавров загружен!');
+</script>
+</body>
+</html>
